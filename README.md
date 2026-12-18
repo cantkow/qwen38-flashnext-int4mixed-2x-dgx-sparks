@@ -126,7 +126,7 @@ Python engine's history; on the native engine the same sweep around 0.70 found n
 The recipe serves the converted checkpoint on TensorFold v1.0.12 (833bbfcb), the Zig engine, with
 [`docker/patches/tensorfold-native-v1.0.12.patch`](docker/patches/tensorfold-native-v1.0.12.patch): this project's
 Flash Next family for two CUDA ranks (the release serves Flash Next on Metal only; the port is on
-[BobClawblaw/TensorFold `native-v1.0.12`](https://github.com/BobClawblaw/TensorFold/tree/native-v1.0.12)). Since 1.0.7 the
+[cantkow/TensorFold `native-v1.0.12`](https://github.com/cantkow/TensorFold/tree/native-v1.0.12)). Since 1.0.7 the
 port rides upstream's own structured-output machinery and admission flow; what it adds is the family itself (the
 two-rank CUDA forward, kernels, MTP and copy drafts, vision), batched prompt admission, and the two-rank serving.
 TensorFold's Python engine, which the recipe served first, is frozen upstream and was removed here on 2026-10-10.
@@ -206,7 +206,7 @@ The same gather then takes 1.1 ms, prompt passes run 9-12% faster, and decode is
 ## Quick start
 
 ```bash
-git clone https://github.com/BobClawblaw/qwen38-flashnext-int4mixed-2x-dgx-sparks.git && cd qwen38-flashnext-int4mixed-2x-dgx-sparks
+git clone https://github.com/cantkow/qwen38-flashnext-int4mixed-2x-dgx-sparks.git && cd qwen38-flashnext-int4mixed-2x-dgx-sparks
 pip install -U huggingface_hub      # the hf CLI that downloads the weights (public, no token)
 cp cluster.example.toml cluster.toml && $EDITOR cluster.toml   # head_ip, worker (user@host), hca, port
 python3 -m spark validate            # the settings and the guards, touches nothing

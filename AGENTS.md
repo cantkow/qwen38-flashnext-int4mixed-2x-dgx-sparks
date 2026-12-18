@@ -8,7 +8,7 @@ no harness dependencies, stdlib Python only.
   `cluster.toml` per cluster (git-ignored), environment variables in upper case. `python3 -m spark validate` is the
   dry run; CI runs it on every profile and the refusals.
 - **The patch** (`docker/patches/tensorfold-native-v1.0.12.patch`, `git diff v1.0.12 native-v1.0.12` of the port on
-  github.com/BobClawblaw/TensorFold) is pinned by sha256 in `recipe.toml`. Never edit it in place: change the port's
+  github.com/cantkow/TensorFold) is pinned by sha256 in `recipe.toml`. Never edit it in place: change the port's
   branch, run its host tests and the two-rank GPU exactness checks, regenerate, re-pin, `spark image --rebuild`,
   rerun the suite. The captured kernel set beside it (`docker/kernels/sm121`) changes the same way: recaptured, never
   hand-edited.
@@ -32,7 +32,7 @@ no harness dependencies, stdlib Python only.
 - Prefill checks stop at 64k tokens; the `long` profile exists for prompts beyond the trained window, it is not a
   benchmark.
 - **Keep the served-stats document current.** Measure kept numbers with the recipe harness
-  (github.com/BobClawblaw/recipe-harness, target `qwen38-int4mixed`). Every time this recipe's stats change (a run, an
+  (github.com/recipe-harness, target `qwen38-int4mixed`). Every time this recipe's stats change (a run, an
   evidence folder, a republish), update the harness's single served-stats document in all three formats, STATS.md,
   STATS.txt and STATS.pdf (`python3 -m harness stats` there, or `harness export`, which records it), then scrub, commit
   and push it there. Its AGENTS.md has the steps.

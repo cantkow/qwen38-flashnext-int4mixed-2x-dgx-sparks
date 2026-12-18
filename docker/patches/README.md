@@ -12,7 +12,7 @@ that engine and the recipe dropped it; its receipts stay under `evidence/` (2026
 ## What the patch adds (`tensorfold-native-v1.0.12.patch`)
 
 The image builds TensorFold v1.0.12 (`833bbfcb`) with this patch, docker/Dockerfile.native:
-`git diff v1.0.12 native-v1.0.12` of this project's port (branch `native-v1.0.12` of github.com/BobClawblaw/TensorFold).
+`git diff v1.0.12 native-v1.0.12` of this project's port (branch `native-v1.0.12` of github.com/cantkow/TensorFold).
 It adds:
 
 - `zig/src/families/flashnext_cuda/`: the weight loader for the converted checkpoint, the forward, CUDA graphs for
